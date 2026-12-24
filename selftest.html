@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AR-y YOLO Engine Selftest</title>
+    <style>
+      body {
+        background: #0f172a;
+        color: #f8fafc;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        margin: 16px;
+      }
+      pre {
+        background: #1e293b;
+        padding: 12px;
+        border-radius: 8px;
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>AR-y Engine Selftest (YOLO26n @ 640px on /samples/bus.jpg)</h3>
+    <pre id="output">Running selftest...</pre>
+    <script type="module" src="/src/selftest.ts"></script>
+  </body>
+</html>

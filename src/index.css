@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-oled: #0F172A;
+  --surface-hud: #1B2336;
+  --surface-primary: #1E293B;
+  --surface-secondary: #334155;
+  --surface-muted: #272F42;
+  --accent-green: #22C55E;
+  --text-primary: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border-hud: #475569;
+  --alert-red: #EF4444;
+  --app-height: 100vh;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: var(--app-height);
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  overscroll-behavior: none;
+  background-color: #0F172A;
+  color: #F8FAFC;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+#root {
+  width: 100%;
+  height: var(--app-height);
+  position: relative;
+  overflow: hidden;
+  background-color: #0F172A;
+  color: #F8FAFC;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-glass {
+  background-color: rgba(27, 35, 54, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.hud-glass-strong {
+  background-color: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.px-safe {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.stage-touch-lock {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.drawer-scroll {
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pills-scroll-x {
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.pills-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+.snap-x-row {
+  scroll-snap-type: x mandatory;
+}
+
+.snap-x-item {
+  scroll-snap-align: start;
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .landscape-compact-hidden {
+    display: none !important;
+  }
+  .landscape-dock-row {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+  }
+  .landscape-dock-actions {
+    flex-shrink: 0;
+  }
+  .landscape-shutter {
+    width: 3rem !important;
+    height: 3rem !important;
+  }
+  .landscape-shutter-inner {
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+  }
+  .landscape-action-label {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

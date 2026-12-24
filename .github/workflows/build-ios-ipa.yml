@@ -1,0 +1,86 @@
+name: Build Unsigned iOS IPA (AR-y)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-unsigned-ipa:
+    name: Build Unsigned IPA on macOS
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Capacitor packages
+        run: npm install --no-save @capacitor/core @capacitor/cli @capacitor/ios
+
+      - name: Build web app for Capacitor (base=/)
+        run: npm run build:cap
+
+      - name: Add and sync iOS platform
+        run: |
+          if [ ! -d "ios" ]; then
+            npx cap add ios
+          fi
+          npx cap sync ios
+
+      - name: Add Camera permission to Info.plist
+        run: |
+          PLIST="ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Delete :NSCameraUsageDescription" "$PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'AR-y YOLO Lab needs camera access for real-time object detection.'" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Print :NSCameraUsageDescription" "$PLIST"
+
+      - name: Check Xcode version
+        run: xcodebuild -version
+
+      - name: Archive unsigned iOS app
+        run: |
+          cd ios/App
+          WORKSPACE_OR_PROJECT=""
+          if [ -d "App.xcworkspace" ]; then
+            WORKSPACE_OR_PROJECT="-workspace App.xcworkspace"
+          else
+            WORKSPACE_OR_PROJECT="-project App.xcodeproj"
+          fi
+          xcodebuild archive \
+            $WORKSPACE_OR_PROJECT \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -archivePath ./App.xcarchive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_ENTITLEMENTS=""
+
+      - name: Package .app into Unsigned .ipa
+        run: |
+          cd ios/App
+          rm -rf Payload
+          mkdir -p Payload
+          cp -r ./App.xcarchive/Products/Applications/App.app ./Payload/
+          zip -r ../../AR-y-Unsigned.ipa Payload
+          rm -rf Payload
+          ls -lh ../../AR-y-Unsigned.ipa
+
+      - name: Upload Unsigned IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AR-y-Unsigned-IPA
+          path: AR-y-Unsigned.ipa
+          retention-days: 14

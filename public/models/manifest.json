@@ -1,0 +1,23 @@
+[
+  {
+    "id": "yolo26n-fp32",
+    "name": "YOLO26n (FP32 · Real COCO)",
+    "file": "yolo26n-fp32.onnx",
+    "precision": "fp32",
+    "inputSize": 640
+  },
+  {
+    "id": "yolo26n-fp16",
+    "name": "YOLO26n (FP16 · WebGPU Fast)",
+    "file": "yolo26n-fp16.onnx",
+    "precision": "fp16",
+    "inputSize": 640
+  },
+  {
+    "id": "yolo26n-int8",
+    "name": "YOLO26n (INT8 · WASM Fast)",
+    "file": "yolo26n-int8.onnx",
+    "precision": "int8",
+    "inputSize": 640
+  }
+]
